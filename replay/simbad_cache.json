@@ -1,0 +1,709 @@
+{
+ "m 30": {
+  "found": true,
+  "query": "M 30",
+  "main_id": "M 30",
+  "object_type": "GlC",
+  "ra_deg": 325.09217,
+  "dec_deg": -23.17986,
+  "ra_hms": "21 40 22.1",
+  "dec_dms": "-23 10 47.5",
+  "redshift": -0.0006179033661537492,
+  "distances": [
+   "0.007 Mpc (2008MNRAS.389.1924F)"
+  ],
+  "aliases": [
+   "C 2137-234",
+   "GCl 122",
+   "M 30",
+   "NGC 7099",
+   "[KPS2012] MWSC 3543",
+   "CD-23 17047",
+   "CPD-23 8016",
+   "GCRV 13607",
+   "HD 206107"
+  ]
+ },
+ "ngc 4449": {
+  "found": true,
+  "query": "NGC 4449",
+  "main_id": "NGC 4449",
+  "object_type": "EmG",
+  "ra_deg": 187.04632,
+  "dec_deg": 44.09356,
+  "ra_hms": "12 28 11.1",
+  "dec_dms": "+44 05 36.8",
+  "redshift": 0.00068,
+  "distances": [
+   "4.2658 Mpc (2019A&A...631A..38L)",
+   "4.27 Mpc (2018MNRAS.479.4136K)",
+   "4.27 Mpc (2016AJ....152...50T)"
+  ],
+  "aliases": [
+   "1RXS J122814.0+440631",
+   "2E 2722",
+   "BTS 137",
+   "KISS F1229-6309",
+   "KISSR 1307",
+   "LEDA 40973",
+   "MCG+07-26-009",
+   "NGC 4449",
+   "UGC 7592",
+   "Z 216-5"
+  ]
+ },
+ "eagle nebula": {
+  "found": true,
+  "query": "Eagle Nebula",
+  "main_id": "M 16",
+  "object_type": "OpC",
+  "ra_deg": 274.688,
+  "dec_deg": -13.792,
+  "ra_hms": "18 18 45.1",
+  "dec_dms": "-13 47 31.2",
+  "redshift": 6.0043339737081425e-05,
+  "distances": [
+   "1582 pc (2021MNRAS.504..356D)",
+   "1690 pc (2020A&A...633A..51Z)",
+   "1740 pc (2019ApJ...870...32K)"
+  ],
+  "aliases": [
+   "Villafranca O-019",
+   "C 1816-138",
+   "CTB 51",
+   "LBN 016.96+00.78",
+   "LBN 67",
+   "LMH 22",
+   "M 16",
+   "MM 21",
+   "NGC 6611",
+   "NRL 14"
+  ]
+ },
+ "andromeda galaxy": {
+  "found": true,
+  "query": "Andromeda Galaxy",
+  "main_id": "M 31",
+  "object_type": "AGN",
+  "ra_deg": 10.68471,
+  "dec_deg": 41.26875,
+  "ra_hms": "0 42 44.3",
+  "dec_dms": "+41 16 07.5",
+  "redshift": -0.0010001920937326991,
+  "distances": [
+   "761 kpc (2021ApJ...920...84L)",
+   "0.77 Mpc (2018MNRAS.479.4136K)",
+   "0.82 Mpc (2017AJ....153....6K)"
+  ],
+  "aliases": [
+   "4FGL J0043.2+4114",
+   "PLX 124",
+   "AG+40 60",
+   "BD+40 148",
+   "HD 3969",
+   "PPM 43228",
+   "PLX 124.00",
+   "SRGA J004241.1+411603",
+   "2C 56",
+   "DA 21"
+  ]
+ },
+ "ngc 346": {
+  "found": true,
+  "query": "NGC 346",
+  "main_id": "NGC 346",
+  "object_type": "Cl*",
+  "ra_deg": 14.76833,
+  "dec_deg": -72.1775,
+  "ra_hms": "0 59 04.4",
+  "dec_dms": "-72 10 39.0",
+  "redshift": null,
+  "distances": [],
+  "aliases": [
+   "ESO 51-10",
+   "LHA 115-N 66A",
+   "NGC 346",
+   "SMC ASS 45",
+   "[CLC2000] peak C",
+   "[CLC2000] peak F",
+   "Cl Kron 39",
+   "Cl Lindsay 60"
+  ]
+ },
+ "omega centauri": {
+  "found": true,
+  "query": "Omega Centauri",
+  "main_id": "NGC 5139",
+  "object_type": "GlC",
+  "ra_deg": 201.697,
+  "dec_deg": -47.47947,
+  "ra_hms": "13 26 47.3",
+  "dec_dms": "-47 28 46.1",
+  "redshift": 0.0007765051295434144,
+  "distances": [
+   "5.2 kpc (2018MNRAS.478.1520B)",
+   "5.19 kpc (2015ApJ...812..149W)",
+   "0.005 Mpc (2008MNRAS.389.1924F)"
+  ],
+  "aliases": [
+   "4FGL J1326.6-4729",
+   "* ome Cen",
+   "C 1323-472",
+   "CD-46 8646",
+   "CPD-46 6348",
+   "GCRV 4762 E",
+   "GCl 24",
+   "HD 116790",
+   "NGC 5139",
+   "1E 1323.8-4713"
+  ]
+ },
+ "m 76": {
+  "found": true,
+  "query": "M 76",
+  "main_id": "M 76",
+  "object_type": "PN",
+  "ra_deg": 25.5819,
+  "dec_deg": 51.57543,
+  "ra_hms": "1 42 19.7",
+  "dec_dms": "+51 34 31.5",
+  "redshift": -7.87180282028066e-05,
+  "distances": [
+   "1.436 kpc (2010ApJ...714.1096S)",
+   "746 pc (2008ApJ...689..194S)"
+  ],
+  "aliases": [
+   "Gaia DR3 406328443354164480",
+   "BWE 0139+5119",
+   "CSI+51-01391",
+   "GB6 B0139+5119",
+   "GCRV 950",
+   "HD 10346",
+   "IRAS F01391+5119",
+   "IRAS 01391+5119",
+   "M 76",
+   "NAME Barbell Nebula"
+  ]
+ },
+ "betelgeuse": {
+  "found": true,
+  "query": "Betelgeuse",
+  "main_id": "* alf Ori",
+  "object_type": "s*r",
+  "ra_deg": 88.79294,
+  "dec_deg": 7.40706,
+  "ra_hms": "5 55 10.3",
+  "dec_dms": "+7 24 25.4",
+  "redshift": 7.308656408078207e-05,
+  "distances": [],
+  "aliases": [
+   "TIC 269273552",
+   "GEN# +1.00039801",
+   "HIP 27989",
+   "2MASS J05551028+0724255",
+   "PLX 1362",
+   "* 58 Ori",
+   "* alf Ori",
+   "AAVSO 0549+07",
+   "ADS 4506 AP",
+   "AG+07 681"
+  ]
+ },
+ "sombrero galaxy": {
+  "found": true,
+  "query": "Sombrero Galaxy",
+  "main_id": "M 104",
+  "object_type": "LIN",
+  "ra_deg": 189.99763,
+  "dec_deg": -11.62305,
+  "ra_hms": "12 39 59.4",
+  "dec_dms": "-11 37 23.0",
+  "redshift": 0.003659221749667818,
+  "distances": [
+   "9.55 Mpc (2025ApJ...978...77B)",
+   "14.5 Mpc (2022MNRAS.511.6160K)",
+   "8.5901 Mpc (2019A&A...631A..38L)"
+  ],
+  "aliases": [
+   "BD-10 3525",
+   "HD 110124",
+   "TGSSADR J123959.3-113723",
+   "CRATES J123959-113709",
+   "Gaia DR3 3530135742021065472",
+   "PMN J1239-1137",
+   "NVSS J123959-113723",
+   "VCS4 J1239-1137",
+   "2E 2814",
+   "EQ 1237-113"
+  ]
+ },
+ "crab nebula": {
+  "found": true,
+  "query": "Crab Nebula",
+  "main_id": "M 1",
+  "object_type": "SNR",
+  "ra_deg": 83.6324,
+  "dec_deg": 22.0174,
+  "ra_hms": "5 34 31.8",
+  "dec_dms": "+22 01 02.6",
+  "redshift": null,
+  "distances": [
+   "2 kpc (1973PASP...85..579T)"
+  ],
+  "aliases": [
+   "4FGL J0534.5+2201i",
+   "2AGL J0534+2205",
+   "eHWC J0534+220",
+   "2HWC J0534+220",
+   "3HWC J0534+220",
+   "1RXS J053431.2+220218",
+   "SRGA J053431.8+220103",
+   "PCCS2 030 G184.54-05.78",
+   "SNR G184.6-05.8",
+   "1H 0531+219"
+  ]
+ },
+ "orion nebula": {
+  "found": true,
+  "query": "Orion Nebula",
+  "main_id": "M 42",
+  "object_type": "HII",
+  "ra_deg": 83.8201,
+  "dec_deg": -5.3876,
+  "ra_hms": "5 35 16.8",
+  "dec_dms": "-5 23 15.4",
+  "redshift": 9.273511836616066e-05,
+  "distances": [
+   "433 pc (2020A&A...633A..51Z)",
+   "458 pc (2018MNRAS.473..849D)",
+   "488 pc (2017AstBu..72..257L)"
+  ],
+  "aliases": [
+   "SRGA J053516.8-052315",
+   "3C 145",
+   "4C -05.21",
+   "CTA 37",
+   "LBN 209.13-19.35",
+   "LBN 974",
+   "M 42",
+   "MSH 05-0-11",
+   "Mills 05+0A",
+   "NAME Great Orion Nebula"
+  ]
+ },
+ "triangulum galaxy": {
+  "found": true,
+  "query": "Triangulum Galaxy",
+  "main_id": "M 33",
+  "object_type": "GiG",
+  "ra_deg": 23.46207,
+  "dec_deg": 30.66018,
+  "ra_hms": "1 33 50.9",
+  "dec_dms": "+30 39 36.6",
+  "redshift": -0.0005975683146816069,
+  "distances": [
+   "840 kpc (2023ApJ...951..118B)",
+   "0.75 Mpc (2020ApJ...902..145K)",
+   "0.93 Mpc (2018MNRAS.479.4136K)"
+  ],
+  "aliases": [
+   "1AXG J013351+3039",
+   "2E 409",
+   "2E 0131.0+3024",
+   "HIJASS J0133+30",
+   "LEDA 5818",
+   "M 33",
+   "MCG+05-04-069",
+   "NAME Triangulum Galaxy",
+   "NAME Triangulum Pinwheel",
+   "NGC 598"
+  ]
+ },
+ "trifid nebula": {
+  "found": true,
+  "query": "Trifid Nebula",
+  "main_id": "M 20",
+  "object_type": "OpC",
+  "ra_deg": 270.675,
+  "dec_deg": -22.97167,
+  "ra_hms": "18 02 42.0",
+  "dec_dms": "-22 58 18.0",
+  "redshift": -7.004821465428357e-06,
+  "distances": [
+   "1214 pc (2020A&A...633A..51Z)",
+   "1264 pc (2019ApJ...870...32K)",
+   "1093 pc (2018MNRAS.473..849D)"
+  ],
+  "aliases": [
+   "C 1759-230",
+   "CSI-23-17593 1",
+   "CTB 45",
+   "LBN 006.99-00.17",
+   "LBN 27",
+   "LMH 12",
+   "M 20",
+   "MM 11",
+   "MSH 17-2-16",
+   "NAME Trifid Nebula"
+  ]
+ },
+ "lagoon nebula": {
+  "found": true,
+  "query": "Lagoon Nebula",
+  "main_id": "M 8",
+  "object_type": "OpC",
+  "ra_deg": 270.90417,
+  "dec_deg": -24.38667,
+  "ra_hms": "18 03 37.0",
+  "dec_dms": "-24 23 12.0",
+  "redshift": null,
+  "distances": [
+   "1272 pc (2020A&A...633A..51Z)"
+  ],
+  "aliases": [
+   "Villafranca O-018",
+   "CTB 46",
+   "Kes 58",
+   "LBN 006.06-01.23",
+   "LBN 25",
+   "LMH 11",
+   "M 8",
+   "MM 10",
+   "Mol 37",
+   "NAME Lagoon"
+  ]
+ },
+ "ngc 1052-df2": {
+  "found": false,
+  "query": "NGC 1052-DF2"
+ },
+ "k2-18": {
+  "found": true,
+  "query": "K2-18",
+  "main_id": "K2-18",
+  "object_type": "PM*",
+  "ra_deg": 172.56049,
+  "dec_deg": 7.5884,
+  "ra_hms": "11 30 14.5",
+  "dec_dms": "+7 35 18.3",
+  "redshift": 1.0940908308221253e-06,
+  "distances": [
+   "38.1 pc (2020yCat.1350....0G)",
+   "38.0683 pc (2018yCat.1345....0G)"
+  ],
+  "aliases": [
+   "TIC 388804061",
+   "GALAH 150412002101390",
+   "WISEA J113014.45+073516.8",
+   "Gaia DR3 3910747531814692736",
+   "Gaia DR2 3910747531814692736",
+   "2MASS J11301450+0735180",
+   "K2-18",
+   "EPIC 201912552",
+   "UCAC4 488-054338",
+   "PM J11302+0735"
+  ]
+ },
+ "eta carinae": {
+  "found": true,
+  "query": "Eta Carinae",
+  "main_id": "* eta Car",
+  "object_type": "s*b",
+  "ra_deg": 161.26477,
+  "dec_deg": -59.68443,
+  "ra_hms": "10 45 03.5",
+  "dec_dms": "-59 41 04.0",
+  "redshift": -8.338754705805584e-05,
+  "distances": [],
+  "aliases": [
+   "TIC 458859916",
+   "LLNS 2725",
+   "Gaia DR2 5350358580171706624",
+   "1eRASS J104503.4-594103",
+   "Gaia DR3 5350358584482202880",
+   "SwF3 J104503.3-594102",
+   "SRGA J104503.3-594104",
+   "[ARV2008] 173",
+   "[KRL2007b] 93",
+   "* eta Car"
+  ]
+ },
+ "r aquarii": {
+  "found": true,
+  "query": "R Aquarii",
+  "main_id": "V* R Aqr",
+  "object_type": "Sy*",
+  "ra_deg": 355.9561,
+  "dec_deg": -15.28449,
+  "ra_hms": "23 43 49.5",
+  "dec_dms": "-15 17 04.2",
+  "redshift": -7.33814085279727e-05,
+  "distances": [
+   "320.2767 pc (2018yCat.1345....0G)"
+  ],
+  "aliases": [
+   "TIC 92138849",
+   "ASASSN-V J234349.63-151703.1",
+   "AKARI-IRC-V1 J2343494-151703",
+   "WISE J234349.55-151705.1",
+   "WISEA J234349.53-151704.8",
+   "Gaia DR3 2419576358847950592",
+   "SBC9 1454",
+   "1RXS J234351.0-151655",
+   "AAVSO 2338-15",
+   "BD-16 6352"
+  ]
+ },
+ "ngc 2525": {
+  "found": true,
+  "query": "NGC 2525",
+  "main_id": "NGC 2525",
+  "object_type": "EmG",
+  "ra_deg": 121.4085,
+  "dec_deg": -11.42705,
+  "ra_hms": "8 05 38.0",
+  "dec_dms": "-11 25 37.4",
+  "redshift": 0.005276226254865346,
+  "distances": [
+   "15.5 Mpc (2022MNRAS.511.6160K)",
+   "15 Mpc (2020ApJ...902..145K)",
+   "16.75 Mpc (2016AJ....152...50T)"
+  ],
+  "aliases": [
+   "Gaia DR3 3037726949949297664",
+   "2MASX J08053803-1125372",
+   "AGC 480005",
+   "6dFGS gJ080538.0-112537",
+   "NVSS J080538-112535",
+   "IRAS 08032-1117",
+   "IRAS F08032-1117",
+   "LEDA 22721",
+   "MCG-02-21-004",
+   "NGC 2525"
+  ]
+ },
+ "ugc 2885": {
+  "found": true,
+  "query": "UGC 2885",
+  "main_id": "Z 526-12",
+  "object_type": "AG?",
+  "ra_deg": 58.26025,
+  "dec_deg": 35.58949,
+  "ra_hms": "3 53 02.5",
+  "dec_dms": "+35 35 22.2",
+  "redshift": 0.01976367264049051,
+  "distances": [
+   "63.7 Mpc (2022MNRAS.511.6160K)",
+   "53.95 Mpc (2020ApJ...902..145K)",
+   "80.6 Mpc (2016ApJ...816L..14L)"
+  ],
+  "aliases": [
+   "Gaia DR3 219771110013777792",
+   "IRAS 03497+3526",
+   "IRAS 03498+3526",
+   "LEDA 14030",
+   "MCG+06-09-012",
+   "TC 49",
+   "UGC 2885",
+   "Z 526-12",
+   "Z 0349.8+3527",
+   "[M98c] 034948.6+352633"
+  ]
+ },
+ "westerlund 2": {
+  "found": true,
+  "query": "Westerlund 2",
+  "main_id": "Cl Westerlund 2",
+  "object_type": "OpC",
+  "ra_deg": 155.99208,
+  "dec_deg": -57.76361,
+  "ra_hms": "10 23 58.1",
+  "dec_dms": "-57 45 49.0",
+  "redshift": null,
+  "distances": [
+   "1920 pc (2017AstBu..72..257L)",
+   "6400 pc (2012PASP..124..128K)"
+  ],
+  "aliases": [
+   "4FGL J1023.3-5747e",
+   "3FHL J1023.3-5747e",
+   "Villafranca O-004",
+   "C 1022-575",
+   "ESO 127-18",
+   "OCl 807",
+   "[MBP2001] 82A",
+   "Cl VDBH 95",
+   "Cl Westerlund 2",
+   "[KPS2012] MWSC 1801"
+  ]
+ },
+ "terzan 5": {
+  "found": true,
+  "query": "Terzan 5",
+  "main_id": "Cl Terzan 5",
+  "object_type": "Cl*",
+  "ra_deg": 267.02083,
+  "dec_deg": -24.78,
+  "ra_hms": "17 48 05.0",
+  "dec_dms": "-24 46 48.0",
+  "redshift": -0.0002744855791828593,
+  "distances": [],
+  "aliases": [
+   "4FGL J1748.0-2446",
+   "2AGL J1749-2448",
+   "[OKM2018] SWIFT J1748.1-2477",
+   "NVSS J174804-244641",
+   "C 1745-247",
+   "ESO 520-27",
+   "GCl 76.1",
+   "1FIG J1748.1-2449",
+   "Cl Terzan 5",
+   "[KPS2012] MWSC 2699"
+  ]
+ },
+ "ngc 1333": {
+  "found": true,
+  "query": "NGC 1333",
+  "main_id": "NGC 1333",
+  "object_type": "OpC",
+  "ra_deg": 52.29708,
+  "dec_deg": 31.31,
+  "ra_hms": "3 29 11.3",
+  "dec_dms": "+31 18 36.0",
+  "redshift": 5.036944691561018e-05,
+  "distances": [
+   "0.303 kpc (2021MNRAS.503.3279S)",
+   "299 pc (2021A&A...651A.104P)",
+   "296 pc (2019ApJ...870...32K)"
+  ],
+  "aliases": [
+   "[KC2019] Theia 21",
+   "[WBR2005] J032902.0+312104",
+   "Ced 16",
+   "DG 18",
+   "LBN 158.31-20.44",
+   "LBN 741",
+   "NGC 1333",
+   "[B77] 56",
+   "[TP72] 4",
+   "GRS G158.30 -20.50"
+  ]
+ },
+ "hen 2-104": {
+  "found": true,
+  "query": "Hen 2-104",
+  "main_id": "WRAY 16-147",
+  "object_type": "Sy*",
+  "ra_deg": 212.96692,
+  "dec_deg": -51.44005,
+  "ra_hms": "14 11 52.1",
+  "dec_dms": "-51 26 24.2",
+  "redshift": -0.00015676283744969766,
+  "distances": [
+   "4.721 kpc (2010ApJ...714.1096S)"
+  ],
+  "aliases": [
+   "TIC 329892320",
+   "Gaia DR3 6089564718596906880",
+   "ESO 221-31",
+   "Hen 2-104",
+   "IRAS 14085-5112",
+   "NAME Southern Crab",
+   "PK 315+09 1",
+   "PN G315.4+09.4",
+   "SCM 78",
+   "SS73 43"
+  ]
+ },
+ "egg nebula": {
+  "found": true,
+  "query": "Egg Nebula",
+  "main_id": "V* V1610 Cyg",
+  "object_type": "pA*",
+  "ra_deg": 315.57612,
+  "dec_deg": 36.69361,
+  "ra_hms": "21 02 18.3",
+  "dec_dms": "+36 41 37.0",
+  "redshift": null,
+  "distances": [],
+  "aliases": [
+   "IRAS R21003+3629",
+   "GSC 02713-01972",
+   "AAVSO 2058+36",
+   "NAME Cygnus Egg",
+   "NAME the Egg",
+   "PK 080-06 1",
+   "RAFGL 2688",
+   "SV* SVS 2255",
+   "UGC 11668",
+   "V* V1610 Cyg"
+  ]
+ },
+ "stingray nebula": {
+  "found": true,
+  "query": "Stingray Nebula",
+  "main_id": "CD-59 6479",
+  "object_type": "PN",
+  "ra_deg": 259.08775,
+  "dec_deg": -59.48983,
+  "ra_hms": "17 16 21.1",
+  "dec_dms": "-59 29 23.4",
+  "redshift": 4.2029959253619964e-05,
+  "distances": [],
+  "aliases": [
+   "TIC 380173738",
+   "AAVSO 1707-59",
+   "CD-59 6479",
+   "CPC 20 5504",
+   "CPD-59 6926",
+   "GEN# -0.05906926",
+   "GLMP 535",
+   "GSC 08739-00311",
+   "GSC2 S2113120367",
+   "Hen 3-1357"
+  ]
+ },
+ "little dumbbell nebula": {
+  "found": true,
+  "query": "Little Dumbbell Nebula",
+  "main_id": "M 76",
+  "object_type": "PN",
+  "ra_deg": 25.5819,
+  "dec_deg": 51.57543,
+  "ra_hms": "1 42 19.7",
+  "dec_dms": "+51 34 31.5",
+  "redshift": -7.87180282028066e-05,
+  "distances": [
+   "1.436 kpc (2010ApJ...714.1096S)",
+   "746 pc (2008ApJ...689..194S)"
+  ],
+  "aliases": [
+   "Gaia DR3 406328443354164480",
+   "BWE 0139+5119",
+   "CSI+51-01391",
+   "GB6 B0139+5119",
+   "GCRV 950",
+   "HD 10346",
+   "IRAS F01391+5119",
+   "IRAS 01391+5119",
+   "M 76",
+   "NAME Barbell Nebula"
+  ]
+ },
+ "southern crab nebula": {
+  "found": false,
+  "query": "Southern Crab Nebula"
+ },
+ "zorblax-9": {
+  "found": false,
+  "query": "Zorblax-9"
+ },
+ "cloud-9": {
+  "found": false,
+  "query": "Cloud-9"
+ },
+ "relhic": {
+  "found": false,
+  "query": "RELHIC"
+ }
+}
