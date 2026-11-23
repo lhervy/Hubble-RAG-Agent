@@ -1,0 +1,25 @@
+# Continuous integration: on every push and pull request, lint the code and run the unit tests.
+# No API key needed: the unit tests only cover the deterministic astronomy tools.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install the exact locked versions
+        run: uv sync --locked
+      - name: Lint (Ruff)
+        run: uv run ruff check .
+      - name: Format (Ruff)
+        run: uv run ruff format --check .
+      - name: Unit tests
+        run: uv run pytest
