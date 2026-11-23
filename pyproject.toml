@@ -1,0 +1,64 @@
+# Project metadata and dependencies (PEP 621), managed with uv.
+#   uv sync                         install everything (exact versions from uv.lock)
+#   uv run step1_scrape.py          run a step inside the project environment
+#   uv run pytest                   unit tests          uv run ruff check . && uv run ruff format .
+[project]
+name = "hubble-rag-agent"
+version = "1.0.0"
+description = "Hubble Space Telescope Q&A: RAG (FAISS + BM25) + LangGraph agent with SIMBAD and astropy tools — Albert School, Generative AI I"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "Robin Cacarié" },
+  { name = "Inès Simond-Charbinat" },
+  { name = "Lélia Hervy" },
+  { name = "Thomas Pasquier--Guillard" },
+]
+# Same libraries as the course labs (sessions 4, 5, 6) + astropy for the astronomy tools.
+# Lower bounds here; the exact versions every result was produced with are pinned in uv.lock.
+dependencies = [
+  "requests>=2.32",        # scraping + SIMBAD API
+  "beautifulsoup4>=4.12",  # HTML parsing (same as our scraping notebook)
+  "pandas>=2.2",           # results tables
+  "tabulate>=0.9",         # pandas .to_markdown()
+  "numpy>=2.1",
+  "tqdm>=4.67",            # progress bars
+  "python-dotenv>=1.0",    # the API key lives in .env, never in the code
+  "openai>=1.109",         # OpenRouter speaks the OpenAI protocol (labs 4-6)
+  "faiss-cpu>=1.9",        # dense index (lab 5)
+  "rank-bm25>=0.2.2",      # lexical baseline (lab 5)
+  "langgraph>=0.6",        # the agent graph (lab 6)
+  "astropy>=6.1",          # astro_calc + sky_visibility
+  "scipy>=1.14",           # needed by astropy.cosmology
+]
+
+[project.optional-dependencies]
+langfuse = ["langfuse>=2.60,<3"]   # optional tracing dashboard (session 4): uv sync --extra langfuse
+
+[dependency-groups]                 # PEP 735: tools for developers, not needed to run the agent
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+package = false                     # a set of scripts, not a library to publish
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:.*IERS.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "data", "logs"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pyupgrade (modern syntax), bugbear, simplify, explicit "X | None"
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF013"]
+ignore = ["E501"]                   # long lines are allowed when they keep a statement readable
+
+[tool.ruff.format]
+quote-style = "double"
