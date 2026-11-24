@@ -1,0 +1,10 @@
+chunking,retriever,P@5,Recall@5,MRR,nDCG@5,context words@5
+fixed,BM25 (baseline),0.2,1.0,0.971,0.978,979.235
+fixed,dense (FAISS),0.2,1.0,0.85,0.887,962.353
+fixed,hybrid (RRF),0.2,1.0,0.971,0.978,971.588
+paragraph,BM25 (baseline),0.2,1.0,0.961,0.971,1210.647
+paragraph,dense (FAISS),0.188,0.941,0.817,0.843,1215.471
+paragraph,hybrid (RRF),0.2,1.0,0.971,0.978,1224.941
+document,BM25 (baseline),0.2,1.0,0.961,0.971,3862.882
+document,dense (FAISS),0.188,0.941,0.745,0.787,3729.882
+document,hybrid (RRF),0.2,1.0,1.0,1.0,3849.0
