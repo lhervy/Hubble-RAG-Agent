@@ -1,0 +1,4 @@
+config,correct (all),correct (answerable),abstention accuracy,routing accuracy,mean cost $,mean latency s,p95 latency s,tokens / question
+closed_book,0.2903,0.1538,0.3548,,0.0,0.599,1.2,83.4194
+rag,0.5161,0.4231,0.5161,,0.0002,0.9071,1.36,1587.2581
+agent,1.0,1.0,1.0,0.9231,0.0009,2.2577,4.325,5856.1935
