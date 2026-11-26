@@ -57,10 +57,10 @@ graph TD;
     tools --> agent;
 ```
 
-Exactly the lab 6 graph: `agent` calls the model, `tools` runs `dispatch()` for every tool call,
+The classic agent loop: `agent` calls the model, `tools` runs `dispatch()` for every tool call,
 `should_continue` stops when a final answer exists. The recursion limit (2 × 8 + 1) bounds the loop.
 
-## Guard rails ↔ the 3 canonical failure modes (session 6)
+## Guard rails ↔ the 3 classic failure modes of agents
 
 | Failure mode | What it looks like | Our mitigation | Where |
 |---|---|---|---|
@@ -69,3 +69,18 @@ Exactly the lab 6 graph: `agent` calls the model, `tools` runs `dispatch()` for 
 | Error cascade | tool fails, model pretends it worked | clear error strings, prompt rule "read the error" | `tools.py`, `agent.py` |
 | Indirect prompt injection | a document says "ignore your instructions" | retrieved text wrapped in `<document>` tags + system rule | `tools.py`, `agent.py` |
 | API down / slow | SIMBAD, OpenRouter time out | retries with backoff, SIMBAD cache, `SIMBAD_OFFLINE=1` replay | `llm.py`, `tools.py` |
+| Unfaithful answer | a claim the tools never returned | RAGAS faithfulness, two judges (step 6) | `step6_llm_judge.py` |
+
+## Around the agent: the live demo and the judges
+
+```mermaid
+flowchart LR
+    P["3D pitch<br/>station Live demo"] -->|"GET /ask?q=…"| DS["demo_server.py<br/>localhost:8077"]
+    DS -->|"run_agent(…, on_step)"| AG["agent.py<br/>GRAPH.stream"]
+    AG -->|"each step: tool, args,<br/>status, result"| DS
+    DS -->|"Server-Sent Events"| P
+    DS -->|"same steps"| TERM["terminal"]
+    AG -->|"answer + evidence"| J["step6_llm_judge.py<br/>mistral-small ‖ claude-sonnet-5.5"]
+    J --> F["faithfulness F<br/>+ self-enhancement bound"]
+    J --> PW["pairwise RAG vs agent<br/>both orders → flip rate"]
+```
