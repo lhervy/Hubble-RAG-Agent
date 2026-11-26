@@ -1,25 +1,43 @@
 """
 The GOLDEN SET — 60 questions written and checked by hand by the team, split into dev and test.
+Used by step 3 (retrieval metrics need gold documents) and step 4 (answers, routing, abstention).
 
-  dev  (30): we look at it as much as we want to choose chunking, retriever, prompt...
-  test (30): FROZEN early, run ONCE at the end with the chosen configuration (no retuning after).
-             "Testing on data you have already seen is as if I gave you the exam now" (session 2).
+  dev  (31): we look at it as much as we want to choose chunking, retriever, prompt...
+  test (29): FROZEN early, run ONCE at the end with the chosen configuration (no retuning after).
+             Testing on questions we tuned on would be like grading an exam we had already seen.
+  (31 / 29 and not 30 / 30: the calc and unanswerable groups have 9 questions, an odd number,
+   and the alternating split gives the extra question of each to dev.)
+  Why freeze test: every time we look at the test results and change something, the test score
+  stops being an honest estimate of how the system does on NEW questions (it becomes tuned on them too).
 
-Each question has:
-  type           docs | api | docs+api | calc | unanswerable   (the mix asked by the project)
-  gold_docs      the press releases that contain the answer (for P@k / MRR)
-  gold_contains  the answer is correct if it contains ONE of these strings (case-insensitive)
-  gold_value     ... or a number within 2% of this value
-  expected       the tool families the agent SHOULD use: docs, api, calc (for the routing matrix)
-  check          where the gold answer comes from (so anyone can re-verify it)
+The 5 question types (the mix asked by the project — each one needs a different tool family):
+  docs          the answer is in ONE ESA/Hubble press release             -> search tools
+  api           the answer is in the SIMBAD database                       -> simbad_lookup
+  docs+api      find the object in a release, then look it up in SIMBAD    -> both (tool chaining)
+  calc          a computation or a sky-visibility check (astropy)          -> astro_calc / sky_visibility
+  unanswerable  the answer is in none of our sources                       -> the agent must say "I don't know"
+
+Each question has (and who uses the field):
+  type           docs | api | docs+api | calc | unanswerable   (step 4: tables per type, unanswerable rule)
+  gold_docs      the press releases that contain the answer     (step 3: P@k / MRR / nDCG; questions
+                 without gold_docs, e.g. SIMBAD-only ones, are skipped by the retrieval metrics)
+  gold_contains  the answer is correct if it contains ONE of these strings (case-insensitive,
+                 after normalise() in step 4: degree signs and unicode minus do not matter)
+  gold_value     ... or a number within 2% of this value         (step 4: is_correct())
+  expected       the tool families the agent SHOULD use: docs, api, calc (step 4: the routing matrix)
+  check          where the gold answer comes from (so anyone can re-verify it; not read by any program)
+  Unanswerable questions are graded by abstention only (step 4: is_abstention), not by gold_contains.
 
 Run once:  python eval/make_golden.py   -> writes eval/golden_dev.jsonl and eval/golden_test.jsonl
+(It overwrites both files. With the same questions it writes the same files; changing a question after
+ the test split was frozen would silently change the test set.)
 """
 
 import json
 from collections.abc import Sequence
 from pathlib import Path
 
+# Every question, in order, as a dict. q() appends to it; the split at the bottom reads it.
 Q = []
 
 
@@ -32,6 +50,14 @@ def q(
     expected: Sequence[str] = (),
     check: str = "",
 ) -> None:
+    """Add one golden question to Q. Returns nothing.
+
+    A small helper so each question is one short call. The arguments can be given by position, in this
+    order: type, question, gold_docs, contains, value, expected, check — or by name to skip some
+    (e.g. q("api", "...", contains=[...], expected=["api"], check="...") has no gold_docs).
+    Sequence + list(): we accept lists or tuples, and always store plain lists (JSON-friendly).
+    The defaults () and None mean "nothing": no gold document, no gold string, no gold number.
+    """
     Q.append(
         {
             "type": type_,
@@ -46,6 +72,8 @@ def q(
 
 
 # ---------------------------------------------------------------- docs only (18) ----------
+# The answer is written in one press release (gold_docs). Graded by gold strings and, for numbers,
+# by gold_value. Expected family: docs only.
 q(
     "docs",
     "What shape is the new atmospheric wave that Hubble found around Saturn's south pole?",
@@ -201,6 +229,9 @@ q(
 )
 
 # ---------------------------------------------------------------- API only (12) -----------
+# Coordinates, object types, identifiers, redshifts, distances: SIMBAD knows them, the releases don't.
+# No gold_docs (so step 3 skips them). Several gold strings accept the different ways to write the same
+# value (decimal degrees or hours/degrees-minutes). Expected family: api.
 q(
     "api",
     "What are the SIMBAD coordinates of the globular cluster M 30?",
@@ -290,6 +321,8 @@ q(
 )
 
 # ---------------------------------------------------------------- docs + API (12) ---------
+# Two steps: the release gives the object (e.g. "the 36th anniversary nebula" -> Trifid), then SIMBAD
+# gives the fact. Tests tool CHAINING. Expected families: docs and api -> routing label 'docs+api'.
 q(
     "docs+api",
     "Which nebula did Hubble image for its 36th anniversary, and what is its main SIMBAD identifier?",
@@ -390,6 +423,10 @@ q(
 )
 
 # ---------------------------------------------------------------- calc / visibility (9) ---
+# A computation (light travel time, lookback time, days between dates, unit conversion, physical size)
+# or a visibility check (is the object above the horizon from this city, at this date?).
+# The input can come from a release (docs) or SIMBAD (api); expected always includes calc, and
+# route_label() gives priority to 'calc', so their expected routing label is 'calc'.
 q(
     "calc",
     "According to the ESA/Hubble release on the Eagle Nebula's cosmic pillar, how long ago did the light we see from it leave the nebula?",
@@ -463,6 +500,9 @@ q(
 )
 
 # ---------------------------------------------------------------- unanswerable (9) --------
+# Not in our sources (invented facts, the future, off-topic, an object that does not exist).
+# The only correct answer is to abstain: this measures hallucination. Same call for all 9, in a loop.
+# contains=["I don't know"] documents the expected answer; step 4 grades them with is_abstention().
 for question in [
     "What did Hubble discover about Planet Nine in 2025?",
     "What was ESA's budget for the Hubble programme in 2026, in euros?",
@@ -476,19 +516,25 @@ for question in [
 ]:
     q("unanswerable", question, contains=["I don't know"], check="not in the sources -> must abstain")
 
+# Safety check: if a question was added or lost by mistake, stop before writing the files.
 assert len(Q) == 60, len(Q)
 
 # ---------------------------------------------------------------- split -------------------
 # Alternate inside each type -> dev and test have the same mix of question types.
+# group[0::2] = 1st, 3rd, 5th... question of the type -> dev; group[1::2] = 2nd, 4th... -> test.
+# A fixed rule (no random shuffle): the split is the same every time the script runs.
 dev, test = [], []
 for type_ in ["docs", "api", "docs+api", "calc", "unanswerable"]:
     group = [x for x in Q if x["type"] == type_]
     dev += group[0::2]
     test += group[1::2]
+# Write one JSON object per line (JSONL). The id (dev-01, test-07...) is added here, numbered per split.
+# ensure_ascii=False keeps characters like 'α' or '°' readable in the file.
 for name, rows in [("dev", dev), ("test", test)]:
     with Path(f"eval/golden_{name}.jsonl").open("w") as f:
         for i, row in enumerate(rows, start=1):
             f.write(json.dumps({"id": f"{name}-{i:02d}", **row}, ensure_ascii=False) + "\n")
+    # Print the size and the type mix of each split, to check the split by eye.
     print(
         name,
         len(rows),

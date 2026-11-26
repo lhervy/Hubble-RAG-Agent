@@ -14,7 +14,7 @@ authors = [
   { name = "Lélia Hervy" },
   { name = "Thomas Pasquier--Guillard" },
 ]
-# Same libraries as the course labs (sessions 4, 5, 6) + astropy for the astronomy tools.
+# The libraries of the pipeline + astropy for the astronomy tools.
 # Lower bounds here; the exact versions every result was produced with are pinned in uv.lock.
 dependencies = [
   "requests>=2.32",        # scraping + SIMBAD API
@@ -24,16 +24,17 @@ dependencies = [
   "numpy>=2.1",
   "tqdm>=4.67",            # progress bars
   "python-dotenv>=1.0",    # the API key lives in .env, never in the code
-  "openai>=1.109",         # OpenRouter speaks the OpenAI protocol (labs 4-6)
-  "faiss-cpu>=1.9",        # dense index (lab 5)
-  "rank-bm25>=0.2.2",      # lexical baseline (lab 5)
-  "langgraph>=0.6",        # the agent graph (lab 6)
+  "openai>=1.109",         # OpenRouter speaks the OpenAI protocol
+  "pydantic>=2.9",         # structured outputs: the judges answer through a schema
+  "faiss-cpu>=1.9",        # dense index
+  "rank-bm25>=0.2.2",      # lexical baseline
+  "langgraph>=0.6",        # the agent graph
   "astropy>=6.1",          # astro_calc + sky_visibility
   "scipy>=1.14",           # needed by astropy.cosmology
 ]
 
 [project.optional-dependencies]
-langfuse = ["langfuse>=2.60,<3"]   # optional tracing dashboard (session 4): uv sync --extra langfuse
+langfuse = ["langfuse>=2.60,<3"]   # optional tracing dashboard: uv sync --extra langfuse
 
 [dependency-groups]                 # PEP 735: tools for developers, not needed to run the agent
 dev = [

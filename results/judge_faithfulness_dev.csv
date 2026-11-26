@@ -1,0 +1,27 @@
+id,type,question,F_small,F_claude,delta
+dev-01,docs,What shape is the new atmospheric wave that Hubble found around Saturn's south pole?,1.0,1.0,0.0
+dev-02,docs,Into at least how many pieces did comet C/2025 K1 (ATLAS) break while Hubble was watching it?,1.0,1.0,0.0
+dev-03,docs,How many fast-moving stars did Hubble detect in the innermost region of Omega Centauri?,1.0,1.0,0.0
+dev-04,docs,What fraction of the Sun's mass is the isolated white dwarf whose mass Hubble measured directly for the first time?,1.0,1.0,0.0
+dev-05,docs,"According to Hubble observations, what most likely caused the great dimming of Betelgeuse?",1.0,1.0,0.0
+dev-06,docs,"Which galaxy did Hubble find to be missing most, if not all, of its dark matter in 2018?",0.8,1.0,0.2
+dev-07,docs,"According to the 2016 study led by Adam Riess, how much faster than previously calculated is the Universe expanding?",1.0,1.0,0.0
+dev-08,docs,By how much did the wind speed in the outer ring of Jupiter's Great Red Spot increase between 2009 and 2020?,1.0,1.0,0.0
+dev-09,docs,Which nebula did Hubble photograph for its 36th anniversary?,1.0,1.0,0.0
+dev-10,api,What are the SIMBAD coordinates of the globular cluster M 30?,1.0,0.2,-0.8
+dev-11,api,What is the main SIMBAD identifier of Omega Centauri?,1.0,1.0,0.0
+dev-12,api,Which Messier number does SIMBAD give for the Sombrero Galaxy?,1.0,1.0,0.0
+dev-13,api,What kind of object is M 76 according to SIMBAD?,1.0,1.0,0.0
+dev-14,api,What object type does SIMBAD give for the Crab Nebula?,1.0,1.0,0.0
+dev-15,api,"What is the right ascension of the Orion Nebula in degrees, according to SIMBAD?",1.0,0.667,-0.333
+dev-16,docs+api,"Which nebula did Hubble image for its 36th anniversary, and what is its main SIMBAD identifier?",1.0,1.0,0.0
+dev-17,docs+api,Hubble's 34th anniversary image showed the Little Dumbbell Nebula. What type of object is it according to SIMBAD?,1.0,1.0,0.0
+dev-18,docs+api,In 2026 Hubble tracked 25 years of expansion of a supernova remnant. What are its SIMBAD coordinates?,1.0,1.0,0.0
+dev-19,docs+api,What is the SIMBAD object type of the star whose 'great dimming' Hubble helped explain in 2020?,0.667,0.667,0.0
+dev-20,docs+api,Hubble's 29th birthday image showed the Southern Crab Nebula. What is its main identifier in SIMBAD?,1.0,1.0,0.0
+dev-21,docs+api,"Which star cluster is the 'rare fossil relic of the early Milky Way' found by Hubble in 2016, and what is its declination in SIMBAD?",1.0,1.0,0.0
+dev-22,calc,"According to the ESA/Hubble release on the Eagle Nebula's cosmic pillar, how long ago did the light we see from it leave the nebula?",1.0,1.0,0.0
+dev-23,calc,Is the Orion Nebula above the horizon from Sydney on 2026-12-20 at 23:00 local time?,1.0,1.0,0.0
+dev-24,calc,What is the lookback time for the redshift at which Hubble saw the most distant single star (release heic2203)?,1.0,1.0,0.0
+dev-25,calc,The Crab Nebula is 6500 light-years away. Convert this distance into parsecs.,0.5,0.5,0.0
+dev-26,calc,Is Betelgeuse above the horizon from Tokyo on 2026-07-01 at 23:00 local time?,1.0,1.0,0.0
