@@ -19,7 +19,7 @@ import time
 
 from dotenv import load_dotenv
 
-from tracer import trace_call, usd
+from tracer import LANGFUSE_ON, trace_call, usd
 
 load_dotenv()  # reads OPENROUTER_API_KEY from the .env file (never in the code!)
 # fail at import time with a clear message, instead of a confusing 401 error at the first call
@@ -27,7 +27,7 @@ assert os.environ.get("OPENROUTER_API_KEY"), "Put OPENROUTER_API_KEY=... in a .e
 
 # Optional Langfuse (a tracing dashboard): if the keys are in .env, the drop-in client below
 # sends every call (prompt, answer, tokens, cost, latency) to the Langfuse dashboard. Same API.
-if os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"):
+if LANGFUSE_ON:  # both Langfuse keys are in .env (see tracer.py)
     from langfuse.openai import OpenAI
 else:
     from openai import OpenAI

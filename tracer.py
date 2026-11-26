@@ -10,19 +10,45 @@ So each call records: what was called, how long it took, how many tokens, how ma
 
 At the end of a question (or of a whole evaluation run) we sum the log: summary().
 Everything is also appended to logs/trace.jsonl, so a run can be re-read later.
-(Optional) If LANGFUSE keys are in .env, the same numbers are visible in Langfuse — see agent.py.
+(Optional) LANGFUSE: if LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are in .env, every question also becomes
+one trace in the Langfuse dashboard: the question, the answer, and inside it a timeline of every model
+call (tokens, cost), every tool and every embedding, with its duration. Without the keys nothing changes.
 
 Who writes records: llm.py (kind "chat" and "embed") and tools.py dispatch() (kind "tool").
 Who reads them: agent.py (cost/tokens of one question), step4_eval_agent.py (cost and latency per config),
 step6_llm_judge.py (cost of each judge), demo_server.py (via agent.py).
-Not run directly. No dependency: standard library only.
+Not run directly. Standard library only, plus langfuse when its keys are set.
 """
 
+import atexit
 import json
+import os
 import time
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()  # the Langfuse keys (if any) live in .env, like the OpenRouter key
+
+# ---- Langfuse (optional) ------------------------------------------------------------------
+# LANGFUSE_ON is True only when both keys are in .env. Then:
+#   - observe() marks a function as one step of the trace (run_agent = the whole question);
+#   - trace_call() below also opens a Langfuse "tool" or "embedding" observation around each call;
+#   - the model calls are traced by the langfuse.openai drop-in client (llm.py).
+# When it is off, observe() does nothing, so the code is the same with or without Langfuse.
+LANGFUSE_ON = bool(os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"))
+if LANGFUSE_ON:
+    from langfuse import get_client, observe
+
+    atexit.register(lambda: get_client().flush())  # send the last traces before a script exits
+else:
+
+    def observe(*args, **kwargs):
+        """No Langfuse: a decorator that returns the function unchanged."""
+        return lambda function: function
+
 
 LOG_FILE = Path("logs/trace.jsonl")  # JSON Lines: one JSON record per line, easy to append and to re-read
 TRACE = []  # the in-memory log of the current run (a list of dicts)
@@ -77,14 +103,24 @@ def trace_call(kind: str, name: str) -> Iterator[dict]:
         "cost_usd": 0.0,
     }
     start = time.perf_counter()  # a precise clock made for measuring durations (not the time of day)
-    try:
-        yield rec
-    finally:  # runs even if the call raised: errors are logged too
-        rec["latency_s"] = round(time.perf_counter() - start, 3)  # seconds, to the millisecond
-        TRACE.append(rec)  # in memory, for summary() of this run
-        LOG_FILE.parent.mkdir(exist_ok=True)  # create logs/ if needed (no error if it already exists)
-        with LOG_FILE.open("a") as f:  # "a" = append: earlier runs are kept
-            f.write(json.dumps(rec) + "\n")
+    # Langfuse (optional): one "tool" or "embedding" observation around the call, so its duration shows in the
+    # trace's timeline. ExitStack = an empty `with` when Langfuse is off. Model calls are traced by llm.py.
+    with ExitStack() as langfuse:
+        span = None
+        if LANGFUSE_ON and kind in ("tool", "embed"):
+            as_type = "tool" if kind == "tool" else "embedding"
+            span = langfuse.enter_context(get_client().start_as_current_observation(name=name, as_type=as_type))
+        try:
+            yield rec
+        finally:  # runs even if the call raised: errors are logged too
+            rec["latency_s"] = round(time.perf_counter() - start, 3)  # seconds, to the millisecond
+            TRACE.append(rec)  # in memory, for summary() of this run
+            LOG_FILE.parent.mkdir(exist_ok=True)  # create logs/ if needed (no error if it already exists)
+            with LOG_FILE.open("a") as f:  # "a" = append: earlier runs are kept
+                f.write(json.dumps(rec) + "\n")
+            if span is not None:  # the status in Langfuse too; anything but ok/empty is shown as a warning
+                ok = rec["status"] in ("ok", "empty")
+                span.update(metadata={"status": rec["status"]}, level="DEFAULT" if ok else "WARNING")
 
 
 def summary(records: list[dict] | None = None) -> dict:

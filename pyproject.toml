@@ -34,7 +34,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-langfuse = ["langfuse>=2.60,<3"]   # optional tracing dashboard: uv sync --extra langfuse
+langfuse = ["langfuse>=5.2"]   # optional tracing dashboard: uv sync --extra langfuse
 
 [dependency-groups]                 # PEP 735: tools for developers, not needed to run the agent
 dev = [

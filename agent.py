@@ -246,6 +246,10 @@ def print_step(event: dict) -> None:
         print(f"  <- {event['tool']} [{event['status']}, {event['latency_s']} s] {text[:160]}")
 
 
+# @observe: with Langfuse on, each call of run_agent becomes ONE trace named "hubble-agent" (input = the
+# question, output = the result); every model call, tool and embedding made inside it nests under it.
+# Without Langfuse, observe() returns the function unchanged (tracer.py).
+@tracer.observe(name="hubble-agent")
 def run_agent(question: str, question_id: str = "demo", on_step: Callable[[dict], None] | None = None) -> dict:
     """Answer one question. Returns the answer + everything we measure about the run.
     on_step (optional) receives every step as it happens: used by the live demo (demo_server.py).
