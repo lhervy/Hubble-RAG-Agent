@@ -1,0 +1,16 @@
+metric,value
+"faithfulness F (judge: mistral-small, the agent's own model)",0.9603
+faithfulness F (judge: claude-sonnet-5.5),0.9244
+mean |delta F| — self-enhancement bound,0.0513
+answers judged for faithfulness,26.0
+pairwise flip rate — position bias (small),0.2258
+"agent wins, calibrated (small)",9.0
+"RAG wins, calibrated (small)",0.0
+ties incl. swap-flips (small),22.0
+pairwise flip rate — position bias (claude),0.1613
+"agent wins, calibrated (claude)",13.0
+"RAG wins, calibrated (claude)",0.0
+ties incl. swap-flips (claude),18.0
+judge <-> judge agreement on calibrated verdicts (random ≈ 33%),0.6774
+"cost of this step, small model ($)",0.0088
+"cost of this step, claude model ($)",0.3457
