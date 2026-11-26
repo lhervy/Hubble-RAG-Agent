@@ -12,14 +12,14 @@ THE TOOLS — the agent's hands ("the LLM is the brain, tools are the hands").
              sky_visibility   can I see this object, from this place, at this date?
   end        final_answer     the answer, with its [doc_id] citations — or "I don't know"
 
-Same structure as lab 6: functions -> JSON schemas -> REGISTRY -> validate_args -> dispatch.
+Structure: functions -> JSON schemas -> REGISTRY -> validate_args -> dispatch.
 Every tool returns a STRING; every error comes back to the model as an observation, never a crash.
 
 Role in the pipeline: agent.py imports TOOL_SCHEMAS (shown to the model), REGISTRY, validate_args,
 dispatch and classify_call. The document tools read the indexes built by step2_build_index.py
 (through retrieval.py); astro_calc and sky_visibility live in astro_tools.py (unit-tested).
 step4_eval_agent.py uses TOOL_FAMILY for the routing metric; step5_failure_tests.py calls dispatch()
-directly to inject failures (session 6). Nothing to run here: this file is a library.
+directly to inject failures. Nothing to run here: this file is a library.
 Paths (replay/simbad_cache.json) are relative: run the scripts from the project folder.
 """
 
@@ -31,7 +31,7 @@ import requests  # HTTP calls to the SIMBAD API
 from astropy import units as u
 from astropy.coordinates import SkyCoord
 
-import retrieval  # lab 5: FAISS, BM25, RRF, and the documents (retrieval.DOCS)
+import retrieval  # FAISS, BM25, RRF, and the documents (retrieval.DOCS)
 from astro_tools import CITIES, astro_calc, sky_visibility  # the 2 deterministic tools
 from tracer import trace_call  # every tool call is timed and logged with its status
 
@@ -45,7 +45,7 @@ MAX_OBSERVATION_CHARS = 6000  # tool outputs are truncated: tokens are the meter
 # ===========================================================================
 def format_chunks(chunk_ids: list) -> str:
     """Chunks -> text for the model. Each chunk is wrapped in <document> tags: retrieved text is
-    DATA, not instructions (defence against indirect prompt injection, sessions 4 and 6).
+    DATA, not instructions (defence against indirect prompt injection).
 
     Input : chunk ids from retrieval, e.g. ["heic2507#c3", ...]  ("heic2507#c3" -> chunk 3 of release heic2507).
     Output: one string, e.g. '<document doc_id="heic2507">\\n...chunk text...\\n</document>' per chunk,
@@ -80,7 +80,7 @@ def keyword_search(query: str, k: int = 5) -> str:
     """Lexical search (BM25): best for exact names and identifiers.
 
     Same input/output as vector_search. BM25 only counts exact words, so "NGC 4449" or "heic2507"
-    is found even when the embedding of the query is not precise enough (lab 5).
+    is found even when the embedding of the query is not precise enough.
     """
     return format_chunks(retrieval.bm25_search(query, int(k)))
 
@@ -272,7 +272,7 @@ def simbad_lookup(name: str) -> str:
 
 
 # ===========================================================================
-# 6. final_answer — termination is itself a tool call (lab 6)
+# 6. final_answer — termination is itself a tool call
 # ===========================================================================
 def final_answer(answer: str) -> str:
     """The stop signal (failure mode 1: the loop must have an explicit end).
@@ -286,7 +286,7 @@ def final_answer(answer: str) -> str:
 
 
 # ===========================================================================
-# Schemas, registry, validation, dispatch (lab 6)
+# Schemas, registry, validation, dispatch
 # ===========================================================================
 def schema(name, description, properties, required):
     """Build one tool description in the OpenAI "function calling" format (what TOOL_SCHEMAS contains).
@@ -410,7 +410,7 @@ TOOL_SCHEMAS = [
         ["answer"],
     ),
 ]
-# The registry: tool name -> (parameters schema, function). One dict, the source of truth (lab 6).
+# The registry: tool name -> (parameters schema, function). One dict, the source of truth.
 FUNCTIONS = {
     "vector_search": vector_search,
     "keyword_search": keyword_search,
@@ -441,7 +441,7 @@ TOOL_FAMILY = {
 
 
 def validate_args(parameters: dict, arguments_json: str):
-    """Lab 6: check the raw JSON arguments against the schema. Returns (ok, args, error). Never raises.
+    """Check the raw JSON arguments against the schema. Returns (ok, args, error). Never raises.
 
     Inputs : parameters = the tool's JSON Schema (from REGISTRY); arguments_json = the STRING the model wrote,
              e.g. '{"operation": "convert", "value": 7000, "unit": "ly", "to_unit": "pc"}'.
@@ -482,11 +482,11 @@ def validate_args(parameters: dict, arguments_json: str):
 
 
 def dispatch(name: str, arguments_json: str) -> str:
-    """Lab 6: execute one tool call and ALWAYS return a string observation (traced).
+    """Execute one tool call and ALWAYS return a string observation (traced).
 
     Inputs : the tool name and the JSON arguments, exactly as the model wrote them.
     Output : the tool's result (truncated to MAX_OBSERVATION_CHARS), or a string starting with "Error:".
-    Why a string and never an exception (session 6, failure modes 2 and 3): the string goes back to the
+    Why a string and never an exception (failure modes 2 and 3): the string goes back to the
     model as an observation; the model reads WHAT went wrong and corrects its next call. A Python
     exception would crash the whole run, or the error would be hidden and cascade into a wrong answer.
     Each call leaves one tracer record with its status:
@@ -523,7 +523,7 @@ def dispatch(name: str, arguments_json: str) -> str:
 
 
 def classify_call(name: str, arguments_json: str) -> str:
-    """'ok', 'unknown' or 'invalid' — the last two are hallucinated tool calls (lab 6 metric).
+    """'ok', 'unknown' or 'invalid' — the last two are hallucinated tool calls (a metric of step 4).
 
     Called by agent.py (agent_node) on every call the model makes, to COUNT hallucinated calls
     (reported as hallucinated_calls). It runs nothing and logs nothing: dispatch() does the real work.

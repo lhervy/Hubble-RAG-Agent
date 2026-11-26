@@ -1,5 +1,5 @@
 """
-THE AGENT — the lab 6 LangGraph agent, with our 7 Hubble tools.
+THE AGENT — a LangGraph agent, with our 7 Hubble tools.
 
 Role in the pipeline: this is the ONLINE part that answers a question. It runs AFTER the offline steps
 (step1_scrape.py, step2_build_index.py) have built the indexes that the document tools read.
@@ -15,7 +15,7 @@ Output: a dict with the answer and everything we measure about the run (tools us
         hallucinated calls, tool errors, tokens, cost, latency, the evidence = what the tools returned).
         step4_eval_agent.py, step5_failure_tests.py, step6_llm_judge.py and demo_server.py all call run_agent().
 
-Guard rails (session 6, "the 3 canonical failure modes"):
+Guard rails against the 3 classic failure modes of agents:
   1. non-terminating loop   -> explicit final_answer tool + max 8 iterations (recursion limit)
   2. hallucinated tool call -> validate_args + dispatch reject it, the error goes back as an observation
   3. error cascade          -> every tool error is a clear observation the model must read
@@ -44,7 +44,7 @@ from llm import chat  # one call to Mistral Small 4 through OpenRouter (OpenAI p
 from tools import REGISTRY, TOOL_SCHEMAS, classify_call, dispatch, validate_args
 
 # Bound on the loop (failure mode 1: a model that never stops). Turned into a LangGraph
-# recursion limit in run_agent(). Same bound as the lab 6 loop.
+# recursion limit in run_agent(). A hard bound on the loop.
 MAX_ITERATIONS = 8
 
 # The system prompt = the agent's "routing table": which tool for which kind of question,
@@ -89,7 +89,7 @@ class AgentState(TypedDict, total=False):
 
 
 def agent_node(state: AgentState) -> dict:
-    """One model call — one iteration of the lab 6 loop.
+    """One model call — one iteration of the loop.
 
     Input : the current state (the conversation so far).
     Output: the state changes: the model's message appended, counters updated, and final_answer
@@ -114,7 +114,7 @@ def agent_node(state: AgentState) -> dict:
         final, soft = message.content, True
     # 3. Look at each requested call.
     for call in calls:
-        # Lab 6 metric: a call to an unknown tool, or with arguments that break the schema, is a
+        # Metric: a call to an unknown tool, or with arguments that break the schema, is a
         # "hallucinated tool call" (failure mode 2). We only COUNT it here; dispatch() will reject it
         # and send the error back to the model as an observation.
         if classify_call(call.function.name, call.function.arguments) != "ok":
@@ -141,7 +141,7 @@ def agent_node(state: AgentState) -> dict:
 
 
 def tools_node(state: AgentState) -> dict:
-    """Run the pending tool calls — the same dispatch as lab 6.
+    """Run the pending tool calls with dispatch().
 
     Input : the state; its last message is the model message that asked for tools.
     Output: {"messages": the conversation + one "tool" message per call}.
