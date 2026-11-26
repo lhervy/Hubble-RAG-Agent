@@ -1,11 +1,11 @@
 """
-STEP 2 — Chunk the documents and embed the chunks (the OFFLINE path, paid once). Course link: lab 5.
+STEP 2 — Chunk the documents and embed the chunks (the OFFLINE path, paid once).
 
 Where this file sits in the pipeline:
     data/docs.jsonl (step 1)  ->  THIS FILE  ->  data/chunks_*.jsonl + data/vectors_*.npy  ->  retrieval.py
 
-We compare 3 chunking strategies (session 5: "chunking is a design choice"):
-  "fixed"      — fixed windows of 200 words with 50 words of overlap (exactly the lab 5 chunker)
+We compare 3 chunking strategies (chunking is a design choice, so we measure it):
+  "fixed"      — fixed windows of 200 words with 50 words of overlap (the classic sliding window)
   "paragraph"  — structure-aware: whole paragraphs grouped until ~200 words (never cuts a paragraph)
   "document"   — one chunk = one whole press release (the "no chunking" baseline)
 step3_eval_retrieval.py scores the 3 on the dev questions; we chose "fixed" (see README, Results 1).
@@ -44,13 +44,13 @@ def load_docs() -> list[dict]:
 # The 3 chunkers: a document text -> a list of chunk texts
 # ---------------------------------------------------------------------------
 def chunk_fixed(text: str, c: int = 200, o: int = 50) -> list[str]:
-    """Lab 5 chunker: chunk i covers words[i*(c-o) : i*(c-o)+c].
+    """Sliding-window chunker: chunk i covers words[i*(c-o) : i*(c-o)+c].
 
     c = chunk size (200 words), o = overlap (50 words). Each new chunk starts c - o = 150 words later,
     so the last 50 words of a chunk are repeated at the start of the next one: a sentence cut at a
     border still appears whole in one of the two chunks.
 
-    Worked case (lab 5 checkpoint, tested in __main__): L = 1000 words, c = 200, o = 50
+    Worked case (tested in __main__): L = 1000 words, c = 200, o = 50
         starts = 0, 150, 300, 450, 600, 750, 900  -> 7 chunks (1050 >= 1000 stops the loop)
         last chunk = words[900:1100] = words 900..999 = 100 words (Python slicing stops at the end).
     In general: number of chunks = ceil(L / (c - o)).
@@ -122,7 +122,7 @@ def build_chunks(docs: list[dict], strategy: str) -> list[dict]:
 
 
 def embed_texts(texts: list, batch_size: int = 32) -> np.ndarray:
-    """Lab 5: batched, then L2-normalised so that inner product == cosine.
+    """Batched, then L2-normalised so that inner product == cosine.
 
     Input: a list of N texts. Output: a numpy matrix N x 1024 (float32), one unit-length row per text.
     Batches of 32: one API call per 32 texts instead of one per text (much faster), while each
@@ -141,7 +141,7 @@ def embed_texts(texts: list, batch_size: int = 32) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    # --- Checkpoint: the lab 5 worked case (L=1000, c=200, o=50 -> 7 chunks) ---
+    # --- Checkpoint: the worked case (L=1000, c=200, o=50 -> 7 chunks) ---
     # A fake text of 1000 different words "w0 w1 ... w999". If the chunker is wrong, we stop here,
     # BEFORE paying for any embedding.
     toy = " ".join(f"w{i}" for i in range(1000))
