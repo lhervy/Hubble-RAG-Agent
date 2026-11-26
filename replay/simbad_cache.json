@@ -705,5 +705,140 @@
  "relhic": {
   "found": false,
   "query": "RELHIC"
+ },
+ "pleiades": {
+  "found": true,
+  "query": "Pleiades",
+  "main_id": "Cl Melotte 22",
+  "object_type": "OpC",
+  "ra_deg": 56.60083,
+  "dec_deg": 24.11389,
+  "ra_hms": "3 46 24.2",
+  "dec_dms": "+24 06 50.0",
+  "redshift": 1.961376114745228e-05,
+  "distances": [
+   "0.13 kpc (2022MNRAS.509..421N)",
+   "135.4 pc (2022ApJ...939...94M)",
+   "135.9 pc (2022ApJ...931..156P)"
+  ],
+  "aliases": [
+   "[KC2019] Theia 369",
+   "C 0344+239",
+   "H 0346+24",
+   "M 45",
+   "NAME Pleiades",
+   "NAME Seven Sisters",
+   "OCl 421.0",
+   "[KPR2004b] 47",
+   "Cl Melotte 22",
+   "[KPS2012] MWSC 0305"
+  ]
+ },
+ "ring nebula": {
+  "found": true,
+  "query": "Ring Nebula",
+  "main_id": "M 57",
+  "object_type": "PN",
+  "ra_deg": 283.39624,
+  "dec_deg": 33.02913,
+  "ra_hms": "18 53 35.1",
+  "dec_dms": "+33 01 44.9",
+  "redshift": -6.370871278282841e-05,
+  "distances": [
+   "787.65 pc (2020yCat.1350....0G)",
+   "786.968 pc (2018yCat.1345....0G)",
+   "0.842 kpc (2010ApJ...714.1096S)"
+  ],
+  "aliases": [
+   "Gaia DR3 2090486618786534784",
+   "PLX 4377",
+   "BD+32 3246",
+   "CSI+32-18517",
+   "GCRV 11366",
+   "GSC2 N0223131306",
+   "HD 175353",
+   "IRAS 18517+3257",
+   "M 57",
+   "NGC 6720"
+  ]
+ },
+ "hercules cluster": {
+  "found": true,
+  "query": "Hercules Cluster",
+  "main_id": "ACO 2151",
+  "object_type": "ClG",
+  "ra_deg": 241.3125,
+  "dec_deg": 17.74861,
+  "ra_hms": "16 05 15.0",
+  "dec_dms": "+17 44 55.0",
+  "redshift": 0.0352,
+  "distances": [],
+  "aliases": [
+   "RXGCC 630",
+   "2E 3577",
+   "ACO 2151",
+   "CAN 58",
+   "CID 58",
+   "ClG 1603.0+1753",
+   "FR 98",
+   "HMS 1603+1755",
+   "RBS 1553",
+   "[F81] 340"
+  ]
+ },
+ "jupiter": {
+  "found": false,
+  "query": "Jupiter"
+ },
+ "m 57": {
+  "found": true,
+  "query": "M 57",
+  "main_id": "M 57",
+  "object_type": "PN",
+  "ra_deg": 283.39624,
+  "dec_deg": 33.02913,
+  "ra_hms": "18 53 35.1",
+  "dec_dms": "+33 01 44.9",
+  "redshift": -6.370871278282841e-05,
+  "distances": [
+   "787.65 pc (2020yCat.1350....0G)",
+   "786.968 pc (2018yCat.1345....0G)",
+   "0.842 kpc (2010ApJ...714.1096S)"
+  ],
+  "aliases": [
+   "Gaia DR3 2090486618786534784",
+   "PLX 4377",
+   "BD+32 3246",
+   "CSI+32-18517",
+   "GCRV 11366",
+   "GSC2 N0223131306",
+   "HD 175353",
+   "IRAS 18517+3257",
+   "M 57",
+   "NGC 6720"
+  ]
+ },
+ "m 13": {
+  "found": true,
+  "query": "M 13",
+  "main_id": "M 13",
+  "object_type": "GlC",
+  "ra_deg": 250.42347,
+  "dec_deg": 36.46132,
+  "ra_hms": "16 41 41.6",
+  "dec_dms": "+36 27 40.8",
+  "redshift": -0.0008148986188950547,
+  "distances": [
+   "0.008 Mpc (2008MNRAS.389.1924F)"
+  ],
+  "aliases": [
+   "C 1639+365",
+   "GCl 45",
+   "M 13",
+   "NGC 6205",
+   "2MASX J16414163+3627407",
+   "[KPS2012] MWSC 2445",
+   "NAME Hercules Globular Cluster"
+  ]
  }
 }

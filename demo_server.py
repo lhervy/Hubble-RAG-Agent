@@ -21,7 +21,7 @@ Only the Python standard library (http.server): no web framework to learn. One q
 How the browser side works (../hubble-pitch/js/live.js): it opens `new EventSource("/ask?q=...")`, which keeps
 one HTTP response open and calls a function for every "data: ..." message. It closes the stream itself when it
 receives the "final" or "error" event (otherwise EventSource would reconnect and ask the question again).
-Not part of the course labs: it is only for the presentation. Needs the API key (the agent calls the model).
+It is only for the presentation. Needs the API key (the agent calls the model).
 """
 
 import json
