@@ -1,7 +1,7 @@
 # Hubble RAG Agent
 
-> 🎓 **School project**: final project for *Generative AI I* at **Albert School** (team of 4).
-> 🌌 **[View the 3D presentation →](https://hubble-pitch.vercel.app)**
+> 🎓 **School project**: final project for *Generative AI I* at **Albert School** (team of 4).\
+> 🌌 **[View the 3D presentation →](https://hubble-pitch.vercel.app)**\
 > 📌 Personal copy of the team repo [rcacarie-png/hubble-rag-agent](https://github.com/rcacarie-png/hubble-rag-agent). 
 
 An LLM agent (LangGraph + Mistral Small 4 via OpenRouter) answers from four kinds of sources:
